@@ -11,7 +11,8 @@
   <br>
   <sup>3</sup>Department of Chemical Engineering and Materials Science, Michigan State University, East Lansing, MI, USA
   <br><br>
-  <a href="https://doi.org/10.26434/chemrxiv.15001681/v1" target="_blank">📄 Paper</a>   <b>·</b>  
+  <a href="https://doi.org/10.1021/jacsau.6c01298" target="_blank">📄 Paper</a>   <b>·</b>  
+  <a href="https://doi.org/10.1184/R1/35166532.v1" target="_blank">📦 Data</a>   <b>·</b>  
   <a href="#citation">📖 Citation</a>   <b>·</b>  
   <a href="#setup">⚙️ Setup</a>   <b>·</b>  
   <a href="https://github.com/isayevlab/rits" target="_blank">🔗 GitHub</a>
@@ -102,7 +103,9 @@ conda install -c conda-forge xtb
 
 ### Data Setup
 
-Release folder: [RitS on Google Drive](https://drive.google.com/drive/folders/1xGX0uZgaGHU_e-a8hDdflV4wWApczNVU?usp=drive_link).
+Archived dataset, pretrained models, and reaction-pathway data: [RitS on KiltHub](https://doi.org/10.1184/R1/35166532.v1).
+
+Google Drive mirror: [RitS release folder](https://drive.google.com/drive/folders/1xGX0uZgaGHU_e-a8hDdflV4wWApczNVU?usp=drive_link).
 The files are in its [data subfolder](https://drive.google.com/drive/folders/1J_b7U7KoP8nuAciDO76UpxVd3tX6VHYU).
 
 | Material | Download | Description |
@@ -330,23 +333,21 @@ python scripts/train.py \
 
 ## Citation
 
-RitS preprint citation:
+RitS paper citation:
 
 ```bibtex
 @article{
 rits,
 author = {Filipp Nikitin  and Dylan M. Anstine  and Olexandr Isayev },
 title = {Right into the Saddle: Stereochemistry-Aware Generation of Molecular Transition States},
-journal = {ChemRxiv},
-volume = {2026},
-number = {0406},
-pages = {},
+journal = {JACS Au},
 year = {2026},
-doi = {10.26434/chemrxiv.15001681/v1},
-URL = {https://chemrxiv.org/doi/abs/10.26434/chemrxiv.15001681/v1},
-eprint = {https://chemrxiv.org/doi/pdf/10.26434/chemrxiv.15001681/v1},
+doi = {10.1021/jacsau.6c01298},
+URL = {https://doi.org/10.1021/jacsau.6c01298},
 }
 ```
+
+Dataset, pretrained models, and reaction-pathway data: [doi:10.1184/R1/35166532.v1](https://doi.org/10.1184/R1/35166532.v1).
 
 You may also find useful our previous LoQI paper:
 

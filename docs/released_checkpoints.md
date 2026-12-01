@@ -76,3 +76,57 @@ fe6fec9d9d39e52b7046b8418dccc3fcd839ee904f1a8071102ec608374c911e  rits_finetuned
 The selected fine-tuned and benchmark-only checkpoints are epochs 48 and 84,
 respectively. The original checkpoint is the same model used by the existing
 `data/rits.ckpt` examples.
+
+## Reproduce benchmark fine-tuning and RMSD evaluation
+
+Download the checkpoints and benchmark splits from
+[KiltHub](https://doi.org/10.1184/R1/35166532.v1). Place `rits.ckpt`,
+`rits_finetuned.ckpt`, and `rits_tsdiff.ckpt` in `data/`, and the released
+`train_h.pt`, `val_h.pt`, and `test_h.pt` in `data/ts1x/processed/`.
+Run these commands from the repository root.
+
+The fine-tuned model requires the original model's stereo-aware graph encoding.
+Rebuild the released splits with that encoding, preserving reaction membership
+and retaining only forward reactions:
+
+```bash
+python scripts/prepare_pretrained_tsdiff.py
+python scripts/train.py --config-name ts1x_rits_pretrained_stereo
+```
+
+The configuration initializes weights from `data/rits.ckpt` with a fresh
+optimizer, uses seed 48, and writes to `outputs/ts1x_rits_pretrained_stereo/`.
+The released fine-tuned model is epoch 48 (49 completed epochs); the released
+benchmark-only model is epoch 84. Training again need not produce identical
+weights; use the released checkpoints to evaluate those exact models.
+
+Generate 100 draws per reaction, then evaluate them:
+
+```bash
+# Paper's fine-tuned RitS model
+python scripts/sample_rits.py \
+    --checkpoint data/rits_finetuned.ckpt \
+    --dataset data/tsdiff_pretrained_stereo/processed/test_h.pt \
+    --output outputs/benchmark_finetuned
+python scripts/evaluate_rmsd.py outputs/benchmark_finetuned
+
+# Paper's benchmark-only RitS-TSDiff model
+python scripts/sample_rits.py \
+    --checkpoint data/rits_tsdiff.ckpt \
+    --dataset data/ts1x/processed/test_h.pt \
+    --output outputs/benchmark_tsdiff
+python scripts/evaluate_rmsd.py outputs/benchmark_tsdiff
+```
+
+Sampling defaults to CPU and accepts `--device` to select another PyTorch
+device. It uses EMA weights, 25 integration steps, and seed `20261016 + reaction_id`.
+Target coordinates are saved for scoring and zeroed before sampling. Each run
+records checkpoint and dataset SHA-256 hashes in `sampling.json`.
+
+Evaluation requires 100 draws per reaction. It writes `rmsd.npz` and
+`rmsd_summary.json`, with proper-rotation and reflection-allowed RMSD reported
+separately. Atom permutations must preserve both endpoint graphs. These scores
+are in angstrom and use normalization by the number of atoms; coordinate RMSE
+(normalization by three times the number of atoms) is reported separately.
+This evaluates generated geometries; stationary-point and IRC validation are
+separate calculations.
